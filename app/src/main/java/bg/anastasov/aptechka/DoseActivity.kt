@@ -56,6 +56,7 @@ class DoseActivity : ComponentActivity() {
 
 @Composable
 private fun DoseScreen(title: String, doses: List<Dose>, onTake: () -> Unit, onSnooze: () -> Unit) {
+    val p = DarkPal
     val inf = rememberInfiniteTransition(label = "pulse")
     val s by inf.animateFloat(1f, 1.08f, infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "s")
     val ring by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearOutSlowInEasing)), label = "r")
@@ -63,18 +64,18 @@ private fun DoseScreen(title: String, doses: List<Dose>, onTake: () -> Unit, onS
         Modifier.fillMaxSize().background(Color(0xFF0F1E1B)).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        T(title, 18.sp, C.mute, 700, align = TextAlign.Center)
+        T(title, 18.sp, p.mute, 700, align = TextAlign.Center)
         Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Box(Modifier.size(220.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(220.dp).scale(0.7f + ring * 0.5f).clip(CircleShape).background(C.primary.copy(alpha = 0.25f * (1f - ring))))
-                Box(Modifier.size(150.dp).scale(s).clip(CircleShape).background(C.primary), contentAlignment = Alignment.Center) {
-                    Ico(Ic.PILL, C.onPrimary, 72.dp, 1.8f)
+                Box(Modifier.size(220.dp).scale(0.7f + ring * 0.5f).clip(CircleShape).background(p.primary.copy(alpha = 0.25f * (1f - ring))))
+                Box(Modifier.size(150.dp).scale(s).clip(CircleShape).background(p.primary), contentAlignment = Alignment.Center) {
+                    Ico(Ic.PILL, p.onPrimary, 72.dp, 1.8f)
                 }
             }
             Spacer(Modifier.height(28.dp))
             doses.forEach { d ->
-                T(d.med.name, if (doses.size > 2) 26.sp else 34.sp, C.ink, 800, align = TextAlign.Center, lineHeight = if (doses.size > 2) 32.sp else 40.sp)
-                T("${d.amount} ${d.med.form.unit}" + if (d.med.note.isNotBlank()) " · ${d.med.note}" else "", 20.sp, C.mute, 600, align = TextAlign.Center)
+                T(d.med.name, if (doses.size > 2) 26.sp else 34.sp, p.ink, 800, align = TextAlign.Center, lineHeight = if (doses.size > 2) 32.sp else 40.sp)
+                T("${d.amount} ${d.med.form.unit}" + if (d.med.note.isNotBlank()) " · ${d.med.note}" else "", 20.sp, p.mute, 600, align = TextAlign.Center)
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -83,6 +84,6 @@ private fun DoseScreen(title: String, doses: List<Dose>, onTake: () -> Unit, onS
         Box(
             Modifier.fillMaxWidth().press(onClick = onSnooze).height(60.dp).clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.1f)),
             contentAlignment = Alignment.Center
-        ) { T("Напомни след 15 мин", 18.sp, C.ink, 700) }
+        ) { T("Напомни след 15 мин", 18.sp, Color.White, 700) }
     }
 }
