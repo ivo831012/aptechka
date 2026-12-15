@@ -61,6 +61,7 @@ fun CabinetScreen() {
                 }
             }
         }
+        item { MovedCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) }
         item {
             Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 14.dp),
@@ -125,6 +126,8 @@ private fun EmptyCabinet() {
         Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 32.dp).padding(bottom = 120.dp).animateContentSize(),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
     ) {
+        MovedCard()
+        Spacer(Modifier.height(20.dp))
         EmptyBox(130.dp)
         Spacer(Modifier.height(24.dp))
         T("Аптечката е празна", 22.sp, C.ink, 800, align = TextAlign.Center)

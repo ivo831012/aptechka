@@ -333,3 +333,24 @@ fun EmptyBox(size: Dp = 120.dp) {
         Ico(Ic.BOX, C.primary, size * 0.5f, 1.6f)
     }
 }
+
+/** „Аптечка“ вече е част от „Изследвания“: подсказка с бутон за отваряне. */
+@Composable
+fun MovedCard(modifier: Modifier = Modifier) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val open = remember { ctx.packageManager.getLaunchIntentForPackage("bg.anastasov.izsledvaniya") }
+    Card(modifier.fillMaxWidth(), color = C.primarySoft) {
+        T("Аптечката вече е в „Изследвания“", 16.sp, C.onPrimarySoft, 800)
+        T(
+            if (open != null) "Отвори „Изследвания“ → „Аптечка“ → „Още“ → „Пренеси“. Всичко отива там и после това приложение може да се изтрие."
+            else "Инсталирай последната версия на „Изследвания“ и пренеси всичко там. Това приложение вече няма да се обновява.",
+            13.sp, C.onPrimarySoft, 500
+        )
+        if (open != null) {
+            Spacer(Modifier.height(10.dp))
+            Btn("Отвори „Изследвания“", Modifier.fillMaxWidth(), Kind.PRIMARY, height = 44.dp) {
+                runCatching { ctx.startActivity(open.putExtra("apt", "move").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
+        }
+    }
+}
