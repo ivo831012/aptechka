@@ -44,6 +44,19 @@
             </intent-filter>
         </activity>
 
+        <!-- „Изследвания“ asks for the medicines (only that app gets an answer). -->
+        <activity
+            android:name=".ExportActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="bg.anastasov.aptechka.EXPORT_MEDS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".DoseActivity"
             android:exported="false"
