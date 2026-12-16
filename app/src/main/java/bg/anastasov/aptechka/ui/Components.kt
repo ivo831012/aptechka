@@ -342,14 +342,14 @@ fun MovedCard(modifier: Modifier = Modifier) {
     Card(modifier.fillMaxWidth(), color = C.primarySoft) {
         T("Аптечката вече е в „Изследвания“", 16.sp, C.onPrimarySoft, 800)
         T(
-            if (open != null) "Отвори „Изследвания“ → „Аптечка“ → „Още“ → „Пренеси“. Всичко отива там и после това приложение може да се изтрие."
-            else "Инсталирай последната версия на „Изследвания“ и пренеси всичко там. Това приложение вече няма да се обновява.",
+            if (open != null) "Отвори раздела „Аптечка“ в „Изследвания“. Това приложение вече няма да се обновява."
+            else "Инсталирай последната версия на „Изследвания“ – аптечката е вътре. Това приложение вече няма да се обновява.",
             13.sp, C.onPrimarySoft, 500
         )
         if (open != null) {
             Spacer(Modifier.height(10.dp))
             Btn("Отвори „Изследвания“", Modifier.fillMaxWidth(), Kind.PRIMARY, height = 44.dp) {
-                runCatching { ctx.startActivity(open.putExtra("apt", "move").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                runCatching { ctx.startActivity(open.putExtra("apt", "cabinet").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
             }
         }
     }
